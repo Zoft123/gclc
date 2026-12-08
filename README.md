@@ -12,13 +12,28 @@ project compiles back to the original file **byte for byte**; edited projects ge
 The command-line style is compatible with the original Gcx decompiler, while this implementation also supports
 compilation, verification, automatic dialect detection and MGO2 decryption/re-encryption.
 
-## Requirements
+## Windows executable — no installation required
 
-- Node.js 18 or later: <https://nodejs.org/>
-- No npm packages, Visual Studio Code installation or build step is required.
+Download `gclc.exe` from the [latest release](https://github.com/Zoft123/gclc/releases/latest) and run it from
+`cmd.exe` or PowerShell:
 
-## Running the tool
+```bat
+gclc.exe --help
+gclc.exe scenerio.gcx
+gclc.exe compile scenerio scenerio-modified.gcx
+gclc.exe verify scenerio.gcx
+```
 
+The approximately 82 MiB executable embeds the Node.js runtime, the complete compiler/decompiler and both name
+databases. It does **not** require Node.js, Visual Studio Code, npm, a `data/` folder or any other accompanying file.
+You can move `gclc.exe` anywhere or add its folder to `PATH`. It is currently provided for 64-bit Windows and is not
+code-signed, so Windows SmartScreen may ask for confirmation.
+
+The examples below use `gcx` as the command name; Windows executable users can substitute `gclc.exe`.
+
+## Running from source
+
+Source users need Node.js 18 or later: <https://nodejs.org/>. No third-party runtime packages or build step is needed.
 From this folder on Windows:
 
 ```bat
@@ -45,7 +60,7 @@ To make `gcx` available everywhere, either add this folder to your `PATH` on Win
 npm install -g .
 ```
 
-That global install only creates the command launcher; it does not download dependencies.
+That global install only creates the command launcher; it does not download runtime dependencies.
 
 ## Quick start
 
@@ -256,6 +271,7 @@ lib/gcltext.js      GCL text emitter, parser and compiler
 lib/project.js      Projects, names and MGO2 file handling
 lib/mgo2crypt.js    MGO2 encryption
 data/               Bundled dictionary and command labels
+scripts/build-exe.js Windows self-contained executable build
 test/               Standalone unit and CLI integration tests
 gcx.cmd             Windows launcher
 gcx                 Unix launcher
@@ -276,6 +292,19 @@ node test/test-name-sources.js
 ```
 
 Test real files with `node bin/gcx.js verify path/to/file.gcx`; every file must report `OK`.
+
+### Building the Windows executable
+
+On 64-bit Windows with Node.js 22 or later:
+
+```bat
+npm install
+npm run build:exe
+```
+
+This writes `dist/gclc.exe`, bundles the application with esbuild, creates a Node SEA blob containing the two name
+files and injects it into a copy of the Node runtime with postject. The build performs a version smoke test. esbuild
+and postject are build-only dependencies; they are not needed to run the source CLI or the finished executable.
 
 ## Credits
 

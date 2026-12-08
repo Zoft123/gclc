@@ -37,7 +37,7 @@ function run(args, expected = 0) {
 
 try {
   let result = run(['--help']);
-  assert.match(result.stdout, /Gcx 1\.0\.0/);
+  assert.ok(result.stdout.includes('Gcx ' + pkg.version));
   assert.match(result.stdout, /decompile/);
   assert.match(result.stdout, /Original Gcx-compatible options/);
 

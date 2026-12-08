@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Added a self-contained 64-bit Windows `gclc.exe` built with Node Single Executable Application support.
+- The executable embeds the Node.js runtime, application and both name databases; it requires no installation or
+  external files and retains custom/nearby dictionary and command-label support.
+- Added the reproducible `npm run build:exe` build script and documented the unsigned executable's SmartScreen caveat.
+
 ## 1.0.0
 
 - Converted the project into a standalone Node.js command-line application. The VS Code extension entry point,

@@ -69,6 +69,23 @@ function nameSources(name, start, explicit) {
   return [...new Set(files.filter(p => p && fs.existsSync(p)))];
 }
 
+// In a Node single-executable application the bundled name files are SEA assets,
+// not external files. Keep them at the same priority as data/ in the source build.
+function commandNameSources(name, start, explicit) {
+  const sources = nameSources(name, start, explicit);
+  let sea;
+  try { sea = require('node:sea'); } catch (e) { return sources; }
+  if (!sea.isSea()) return sources;
+  const bundled = path.join(__dirname, '..', 'data', name);
+  const withoutBundle = sources.filter(source => source !== bundled);
+  const asset = {
+    key: 'sea:data/' + name,
+    text: Buffer.from(sea.getAsset('data/' + name)).toString('latin1')
+  };
+  withoutBundle.splice(explicit ? 1 : 0, 0, asset);
+  return withoutBundle;
+}
+
 function parseArguments(argv) {
   const opts = { dict: null, labels: null, key: null, noEncrypt: false, format: null, rawResources: false };
   const args = [];
@@ -176,8 +193,8 @@ function main(argv, io = console) {
 
   const { mode, args, opts } = command;
   const names = P.loadNamesSources(
-    nameSources('dictionary.txt', args[0], opts.dict),
-    nameSources('commands.txt', args[0], opts.labels)
+    commandNameSources('dictionary.txt', args[0], opts.dict),
+    commandNameSources('commands.txt', args[0], opts.labels)
   );
 
   if (mode === 'decompile') {

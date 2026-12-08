@@ -1,6 +1,6 @@
 {
   "name": "gclc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Standalone decompiler, compiler and round-trip verifier for Konami/Kojima Productions' GCLC/GCX scripts used by the Metal Gear series.",
   "license": "MIT",
   "main": "./lib/project.js",
@@ -8,7 +8,8 @@
     "gcx": "./bin/gcx.js"
   },
   "scripts": {
-    "test": "node test/test-mgs3.js && node test/test-cli.js && node test/test-name-sources.js"
+    "test": "node test/test-mgs3.js && node test/test-cli.js && node test/test-name-sources.js",
+    "build:exe": "node scripts/build-exe.js"
   },
   "engines": {
     "node": ">=18"
@@ -17,6 +18,7 @@
     "bin/",
     "lib/",
     "data/",
+    "scripts/",
     "gcx",
     "gcx.cmd",
     "README.md",
@@ -44,5 +46,9 @@
   "bugs": {
     "url": "https://github.com/Zoft123/gclc/issues"
   },
-  "homepage": "https://github.com/Zoft123/gclc#readme"
+  "homepage": "https://github.com/Zoft123/gclc#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
 }

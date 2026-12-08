@@ -32,6 +32,14 @@ try {
   assert.strictEqual(custom.labels.get(0x5d0cc1), 'WpMng_SetAmmoCount');
   assert.strictEqual(custom.by.get(0xa64a2e), 'gecko_sight_range050_alp');
 
+  // Node SEA builds supply bundled files as in-memory sources rather than filenames.
+  const embedded = P.loadNamesSources(
+    [{ key: 'sea:dictionary', text: 'EmbeddedFixtureWord\n' }],
+    [{ key: 'sea:commands', text: '0x123456 -> EmbeddedFixtureCommand\n' }]
+  );
+  assert.strictEqual(embedded.by.get(T.strcode('EmbeddedFixtureWord')), 'EmbeddedFixtureWord');
+  assert.strictEqual(embedded.labels.get(0x123456), 'EmbeddedFixtureCommand');
+
   const source = path.join(temp, 'stage', 'n001a', 'scenerio.gcx');
   fs.mkdirSync(path.dirname(source), { recursive: true });
   const script = 'gcx timestamp=0x0 seed=0x0\nmain {\ncommand [4ef1f0]\ncommand [5d0cc1]\ncommand [afe7f0]\ncommand [4342cb]\nprint [a64a2e]\n}\n';
