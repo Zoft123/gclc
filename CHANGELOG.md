@@ -1,14 +1,21 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+- Converted the project into a standalone Node.js command-line application. The VS Code extension entry point,
+  manifest contributions, grammar, snippets, VSIX builder and editor-provider tests have been removed.
+- Added Windows and Unix launchers, `npm test`, full CLI help/version output and consistent usage/error exit codes.
+- Added original Gcx-compatible `-decompile`, `-compile`, `-mgs3`, `-mgs4`, `-res` and `-nores` options.
+- `-res` / `--raw-resources` exports numbered binary resources to `<outdir>_strres/` in addition to `resources.gcl`.
+- Added `--format auto|mgs3|mgs4|pw` and standalone CLI integration tests. Compilation and byte-exact verification
+  remain available and use the same engine as before.
+
+## 0.1.9
 
 - README: **Translating texts** — how to translate the strings stages keep in `resources.gcl` / `script.gcl`
   (string kinds, length limits, fonts).
 - A value-list resource with a string over 254 bytes now reports `string longer than 254 bytes` instead of
   `cannot compile`.
-
-## 0.1.9
-
 - **Metal Gear Solid: Portable Ops** (PSP) scripts: already supported by the MGS3 dialect (letter-only options;
   timestamp `0x4531E19C`); all 106 `stage/*/_zarFOLDER/scenerio.gcx` round-trip byte for byte.
 - Bundled `dictionary.txt`: 702 Portable Ops names from the stage resource file names (654 hits vs 0.3 by chance),
